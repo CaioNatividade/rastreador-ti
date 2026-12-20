@@ -5,9 +5,9 @@ Avaliação de usabilidade realizada sobre a versão atual do **Rastreio TI** (i
 - **Issue relacionada:** [#14 — Relatório de avaliação heurística](https://github.com/CaioNatividade/rastreador-ti/issues/14)
 - **Repositório avaliado:** [CaioNatividade/rastreador-ti](https://github.com/CaioNatividade/rastreador-ti) (commit base `e97e3a3`)
 - **Método:** Inspeção baseada nas **10 Heurísticas de Usabilidade de Jakob Nielsen**
-- **Escopo inspecionado:** `app/Views/layouts/main.php`, `app/Views/components/sidebar.php`, `app/Views/components/filtro-equipamentos.php`, `app/Views/login.php`, `app/Views/home.php`, `app/Views/equipamentos.php`, `app/Views/equipamentos-form.php`, `app/Views/emprestimos.php`, `app/Views/manutencoes.php`, `app/Views/categorias.php`, `app/Views/usuarios.php`, `app/Views/conta.php`, `app/Views/relatorios.php`, `app/Views/termo.php` e `public/css/main.css`.
+- **Escopo inspecionado:** 15 Views e `public/css/main.css` (listados em [Referências do código analisado](#referências-do-código-analisado)).
 
-> **Nota metodológica:** Esta análise foi feita por inspeção do código-fonte das views e estilos atuais. Testes interativos no navegador (fluxos completos, contraste medido, largura real de 320 px, teclado, Lighthouse, axe e Orca) e capturas de tela devem ser complementados para validação final (ver Issue [#17](https://github.com/CaioNatividade/rastreador-ti/issues/17)).
+> **Nota metodológica:** Esta análise foi feita por inspeção direta do código-fonte das views e estilos atuais. Os testes dinâmicos no navegador (fluxos completos, contraste medido, largura de 320 px, teclado, Lighthouse, axe e Orca) são acompanhados no documento de acessibilidade (Issue [#17](https://github.com/CaioNatividade/rastreador-ti/issues/17)).
 
 ---
 
@@ -149,9 +149,22 @@ Foram identificados **34 problemas** distribuídos nas 10 heurísticas de Nielse
 
 ---
 
-## Evidências visuais (preencher após testes no navegador)
+## Referências do código analisado
 
-- [ ] Captura da tela de **Login** (desktop e celular 320 px)
-- [ ] Captura do **Dashboard** (desktop e celular 320 px)
-- [ ] Captura da tela de **Equipamentos** com filtro e modal/confirmação de exclusão (desktop e celular 320 px)
-- [ ] Captura de uma mensagem de erro/validação em formulário
+Arquivos inspecionados na base [`CaioNatividade/rastreador-ti`](https://github.com/CaioNatividade/rastreador-ti/tree/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052) (commit `e97e3a3`):
+
+- [`app/Views/layouts/main.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/layouts/main.php)
+- [`app/Views/components/sidebar.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/components/sidebar.php)
+- [`app/Views/components/filtro-equipamentos.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/components/filtro-equipamentos.php)
+- [`app/Views/login.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/login.php)
+- [`app/Views/home.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/home.php)
+- [`app/Views/equipamentos.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/equipamentos.php)
+- [`app/Views/equipamentos-form.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/equipamentos-form.php)
+- [`app/Views/emprestimos.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/emprestimos.php)
+- [`app/Views/manutencoes.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/manutencoes.php)
+- [`app/Views/categorias.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/categorias.php)
+- [`app/Views/usuarios.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/usuarios.php)
+- [`app/Views/conta.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/conta.php)
+- [`app/Views/relatorios.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/relatorios.php)
+- [`app/Views/termo.php`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/app/Views/termo.php)
+- [`public/css/main.css`](https://github.com/CaioNatividade/rastreador-ti/blob/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052/public/css/main.css)
