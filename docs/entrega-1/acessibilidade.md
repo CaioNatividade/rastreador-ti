@@ -7,7 +7,7 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 - **Relatório complementar:** [`avaliacao-heuristica.md`](./avaliacao-heuristica.md)
 - **Base inspecionada:** [`CaioNatividade/rastreador-ti`](https://github.com/CaioNatividade/rastreador-ti/tree/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052) (commit `e97e3a3`)
 
-> **Nota metodológica:** A tabela de achados abaixo foi obtida por inspeção estática do código-fonte (views HTML/PHP e `public/css/main.css`). Os resultados dinâmicos de **Lighthouse**, **axe DevTools**, navegação por **teclado** e leitor de tela **Orca** ainda não foram executados nesta etapa e devem ser preenchidos na seção [Registro de testes práticos](#registro-de-testes-práticos).
+> **Nota metodológica:** A tabela de achados abaixo foi obtida por inspeção estática do código-fonte (views HTML/PHP e `public/css/main.css`). Os resultados dinâmicos de **Lighthouse**, **axe DevTools**, navegação por **teclado** e leitor de tela **Orca** ainda não foram executados nesta etapa e devem ser preenchidos na seção [Roteiro de testes práticos](#roteiro-de-testes-práticos-preencher-na-execução).
 
 ---
 
