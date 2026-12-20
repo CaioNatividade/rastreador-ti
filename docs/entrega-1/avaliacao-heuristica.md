@@ -25,13 +25,13 @@ Avaliação de usabilidade realizada sobre a versão atual do **Rastreio TI** (i
 
 ## Resumo executivo
 
-Foram identificados **27 problemas** distribuídos nas 10 heurísticas de Nielsen:
+Foram identificados **34 problemas** distribuídos nas 10 heurísticas de Nielsen:
 
 | Severidade | Quantidade |
 |---|---|
 | **4 — Catastrófico** | 0 |
 | **3 — Grave (alto)** | 4 |
-| **2 — Simples (baixo)** | 13 |
+| **2 — Simples (baixo)** | 20 |
 | **1 — Cosmético** | 10 |
 
 ### Pontos fortes já presentes no sistema atual
