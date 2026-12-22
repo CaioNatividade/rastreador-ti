@@ -11,9 +11,11 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 
 ---
 
-## Pontos já conformes no código atual
+## Práticas positivas observadas na inspeção estática
 
-| Critério WCAG 2.1 | Onde foi verificado | Situação observada |
+As observações abaixo identificam práticas nos arquivos examinados; isoladamente, elas não comprovam conformidade integral com os critérios WCAG 2.1. A validação depende dos testes práticos.
+
+| Critério relacionado | Onde foi observado | Situação observada |
 |---|---|---|
 | **3.1.1 — Idioma da página (A)** | `layouts/main.php`, `login.php` | `lang="pt-BR"` definido no `<html>`. |
 | **1.4.4 / Viewport** | `layouts/main.php`, `login.php` | `<meta name="viewport" content="width=device-width, initial-scale=1.0">` sem bloqueio de zoom (`user-scalable=no` ausente). |
@@ -44,7 +46,7 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 | **2.4.1 — Ignorar blocos (A)** | Não há link *"Pular para o conteúdo principal"* (*skip link*) antes da barra lateral. | `layouts/main.php` | Inserir `<a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo principal</a>` e `id="conteudo"` no `<main>`. |
 | **2.4.2 — Página com título (A)** | `<title>Rastreador TI</title>` fixo em todas as telas autenticadas. | `layouts/main.php` | Tornar o `<title>` específico para cada página (ex.: `Equipamentos — Rastreio TI`). |
 | **2.4.7 — Foco visível (AA)** | `public/css/main.css` estiliza apenas `.nav-link:hover` (fundo branco, texto preto), sem regra explícita para `:focus-visible`. | `public/css/main.css` | Definir `:focus-visible` com alto contraste (ex.: `outline: 3px solid ...; outline-offset: 2px;`) em links, botões e campos. |
-| **2.1.1 — Teclado (A)** | Exclusão usa `confirm()` nativo; deve ser substituída por modal acessível (`Esc` fecha, foco preso no modal e retorno ao botão de origem). | `equipamentos.php` | Implementar modal Bootstrap acessível com título (`aria-labelledby`), foco inicial em *Cancelar* e retorno de foco. |
+| **2.1.1 — Teclado (A)** | A exclusão usa `confirm()` nativo; sua operação por teclado e leitor de tela precisa ser testada. A confirmação não identifica o equipamento nem permite personalização. | `equipamentos.php` | Testar a confirmação atual; considerar um modal acessível que identifique o equipamento, com foco inicial em "Cancelar" e retorno de foco. |
 
 ### Princípio 3 — Compreensível
 
@@ -68,7 +70,7 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 - [ ] Em **Login**, percorrer `E-mail` → `Senha` → `Entrar` com `Tab` e submeter com `Enter`.
 - [ ] Nas páginas internas, confirmar que o primeiro `Tab` aciona o link **Pular para o conteúdo principal** (após implementação).
 - [ ] Confirmar foco visível em todos os links, botões, campos, `<select>`, `<summary>` e modais.
-- [ ] Abrir e cancelar o modal de exclusão usando apenas `Enter`/`Espaço` e `Esc`, verificando retorno do foco.
+- [ ] Abrir e cancelar a confirmação de exclusão usando apenas teclado; verificar a identificação do equipamento e o retorno de foco. Se houver modal personalizado, testar foco inicial, contenção de foco e fechamento por `Esc`.
 
 ### 2. Responsividade e Reflow (320 px)
 - [ ] Testar `login`, `dashboard` e `equipamentos` em **320 × 568 px**, **375 × 667 px**, **768 px** e **1280 px**.
