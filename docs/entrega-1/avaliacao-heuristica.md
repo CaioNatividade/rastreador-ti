@@ -66,7 +66,7 @@ Foram identificados **34 problemas** distribuídos nas 10 heurísticas de Nielse
 
 | ID | Problema encontrado | Onde | Sev. | Recomendação |
 |---|---|---|---|---|
-| H3.1 | Exclusão de equipamento depende de `confirm()` nativo do navegador, sem modal acessível que identifique o equipamento (nome/série) e permita cancelar com clareza. | `equipamentos.php` | **3** | Substituir por modal de confirmação com nome, número de série, aviso da ação e foco inicial em *Cancelar* (alinhado ao protótipo da Entrega 1). |
+| H3.1 | A confirmação de exclusão não identifica o equipamento por nome e número de série; o `confirm()` nativo limita a personalização. Sua operação por teclado e leitor de tela precisa ser testada. | `equipamentos.php` | **3** | Identificar o equipamento na confirmação e testar a operação atual. Considerar um modal acessível como alternativa, com aviso da ação, foco inicial em "Cancelar" e retorno de foco. |
 | H3.2 | O formulário de busca e filtro não possui botão **Limpar filtros** para retornar rapidamente à lista completa. | `components/filtro-equipamentos.php` | 2 | Adicionar botão/link `Limpar` quando houver `q` ou `status` preenchidos. |
 | H3.3 | Formulários internos de devolução e conclusão de manutenção ficam em `<details>`/`<summary>`, sem botão explícito *Cancelar* para recolher/descartar rascunho. | `emprestimos.php`, `manutencoes.php` | 1 | Oferecer botão `Cancelar` que fecha o painel ou redefine o formulário. |
 
@@ -144,7 +144,7 @@ Foram identificados **34 problemas** distribuídos nas 10 heurísticas de Nielse
 | Prioridade | Ações | Histórias / Issues |
 |---|---|---|
 | **Imediata (Entrega 1 / S1)** | Menu móvel colapsável e layout até 320 px (`H7.1`, `H8.1`, `H8.3`); skip link e foco visível; padronizar marca **Rastreio TI** (`H4.1`), `<title>` dinâmico (`H1.1`) e item ativo na sidebar (`H1.2`). | `#15`, `#16`, `#17`, `#21` (H15), `#22` (H16) |
-| **Alta (S2)** | Modal acessível de exclusão (`H3.1`), bloqueio/alternativa para excluir equipamento com histórico (`H5.1`), `Limpar filtros` (`H3.2`), estado vazio diferenciado (`H9.1`), resumo de erros (`H9.2`) e unificação do Bootstrap (`H4.2`). | `#23`–`#27` (H1, H2, H4, H5, H6) |
+| **Alta (S2)** | Confirmação de exclusão com identificação do equipamento e operação acessível (`H3.1`), bloqueio/alternativa para excluir equipamento com histórico (`H5.1`), `Limpar filtros` (`H3.2`), estado vazio diferenciado (`H9.1`), resumo de erros (`H9.2`) e unificação do Bootstrap (`H4.2`). | `#23`–`#27` (H1, H2, H4, H5, H6) |
 | **Média (S3–S4)** | Cards KPI clicáveis e destaque de atrasos (`H1.3`, `H7.2`), confirmação para dar baixa em manutenção (`H5.2`), padronização de tabelas/badges (`H4.3`, `H4.5`), modo de edição destacado (`H6.1`) e linguagem mais simples (`H2.1`). | `#28`–`#36` (H3, H7–H14) |
 
 ---
