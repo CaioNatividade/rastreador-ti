@@ -66,7 +66,7 @@ Foram identificados **34 problemas** distribuídos nas 10 heurísticas de Nielse
 
 | ID | Problema encontrado | Onde | Sev. | Recomendação |
 |---|---|---|---|---|
-| H3.1 | A confirmação de exclusão não identifica o equipamento por nome e número de série; o `confirm()` nativo oferece personalização limitada. A operação por teclado e leitor de tela ainda precisa ser testada. | `equipamentos.php` | **3** | Identificar o equipamento e esclarecer a ação na confirmação. Um modal acessível é uma alternativa, desde que seja testado com teclado e leitor de tela. |
+| H3.1 | A confirmação de exclusão não identifica o equipamento por nome e número de série; o `confirm()` nativo limita a personalização. Sua operação por teclado e leitor de tela precisa ser testada. | `equipamentos.php` | **3** | Identificar o equipamento na confirmação e testar a operação atual. Considerar um modal acessível como alternativa, com aviso da ação, foco inicial em "Cancelar" e retorno de foco. |
 | H3.2 | O formulário de busca e filtro não possui botão **Limpar filtros** para retornar rapidamente à lista completa. | `components/filtro-equipamentos.php` | 2 | Adicionar botão/link `Limpar` quando houver `q` ou `status` preenchidos. |
 | H3.3 | Formulários internos de devolução e conclusão de manutenção ficam em `<details>`/`<summary>`, sem botão explícito *Cancelar* para recolher/descartar rascunho. | `emprestimos.php`, `manutencoes.php` | 1 | Oferecer botão `Cancelar` que fecha o painel ou redefine o formulário. |
 
