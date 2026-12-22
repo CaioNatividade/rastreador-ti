@@ -13,7 +13,7 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 
 ## Práticas positivas observadas na inspeção estática
 
-As observações abaixo identificam práticas nos arquivos examinados; isoladamente, elas não comprovam conformidade integral com os critérios WCAG 2.1. A validação depende dos testes práticos.
+As observações abaixo identificam práticas nos arquivos examinados; isoladamente, elas não comprovam conformidade integral com os critérios WCAG 2.1. A avaliação depende da análise de todos os contextos aplicáveis e dos testes práticos pendentes.
 
 | Critério relacionado | Onde foi observado | Situação observada |
 |---|---|---|
@@ -46,7 +46,7 @@ As observações abaixo identificam práticas nos arquivos examinados; isoladame
 | **2.4.1 — Ignorar blocos (A)** | Não há link *"Pular para o conteúdo principal"* (*skip link*) antes da barra lateral. | `layouts/main.php` | Inserir `<a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo principal</a>` e `id="conteudo"` no `<main>`. |
 | **2.4.2 — Página com título (A)** | `<title>Rastreador TI</title>` fixo em todas as telas autenticadas. | `layouts/main.php` | Tornar o `<title>` específico para cada página (ex.: `Equipamentos — Rastreio TI`). |
 | **2.4.7 — Foco visível (AA)** | `public/css/main.css` estiliza apenas `.nav-link:hover` (fundo branco, texto preto), sem regra explícita para `:focus-visible`. | `public/css/main.css` | Definir `:focus-visible` com alto contraste (ex.: `outline: 3px solid ...; outline-offset: 2px;`) em links, botões e campos. |
-| **2.1.1 — Teclado (A)** | A exclusão usa `confirm()` nativo; sua operação por teclado e leitor de tela precisa ser testada. A confirmação não identifica o equipamento nem permite personalização. | `equipamentos.php` | Testar a confirmação atual; considerar um modal acessível que identifique o equipamento, com foco inicial em "Cancelar" e retorno de foco. |
+| **2.1.1 — Teclado (A), a verificar** | A exclusão usa `confirm()` nativo; sua operação por teclado e com leitor de tela ainda não foi testada. A confirmação não identifica o equipamento e oferece personalização limitada. O uso de `confirm()` por si só não comprova uma falha neste critério. | `equipamentos.php` | Testar confirmação e cancelamento por teclado e leitor de tela; identificar o equipamento na mensagem. Um modal acessível é uma alternativa, com foco inicial apropriado, fechamento por `Esc` e retorno do foco. |
 
 ### Princípio 3 — Compreensível
 
