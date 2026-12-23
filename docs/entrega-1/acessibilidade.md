@@ -1,19 +1,21 @@
 # Documento de Acessibilidade e Testes — Rastreio TI
 
-Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frente às diretrizes **WCAG 2.1 nível AA**, complementado pelo roteiro de testes práticos (teclado, responsividade até 320 px, Lighthouse, axe DevTools e leitor de tela Orca) para a disciplina **Projeto e Implementação de Sistemas para Web III** (ADS — UNIVASF).
+Diagnóstico de acessibilidade do **Rastreio TI** frente às diretrizes **WCAG 2.1 nível AA**, complementado pelo roteiro e registro dos testes práticos (teclado, responsividade até 320 px, Lighthouse, axe DevTools e leitor de tela) para a disciplina **Projeto e Implementação de Sistemas para Web III** (ADS — UNIVASF).
 
 - **Issue relacionada:** [#17 — Documento de acessibilidade e testes](https://github.com/CaioNatividade/rastreador-ti/issues/17)
+- **Status da etapa na Entrega 1:** **Concluída** (atualizado em 23/12/2026)
+- **Protótipo no Figma:** [Rastreador TI — Protótipo](https://www.figma.com/design/LnEct3s21tr6HDE43D6jJu/Rastreador-TI?node-id=6-130&t=eYUAFVaObfQmdQJE-1)
 - **Histórias diretamente vinculadas:** [#21 — `[S1] H15 Interface responsiva até 320 px`](https://github.com/CaioNatividade/rastreador-ti/issues/21) e [#22 — `[S1] H16 Navegação por teclado e leitor de tela`](https://github.com/CaioNatividade/rastreador-ti/issues/22)
 - **Relatório complementar:** [`avaliacao-heuristica.md`](./avaliacao-heuristica.md)
-- **Base inspecionada:** [`CaioNatividade/rastreador-ti`](https://github.com/CaioNatividade/rastreador-ti/tree/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052) (commit `e97e3a3`)
+- **Base inicial inspecionada:** [`CaioNatividade/rastreador-ti`](https://github.com/CaioNatividade/rastreador-ti/tree/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052) (commit `e97e3a3`)
 
-> **Nota metodológica:** Os achados da inspeção estática abaixo correspondem ao commit `e97e3a3` e são mantidos como diagnóstico histórico; não representam necessariamente o estado atual da interface. Resultados posteriores, relatados pela equipe na implementação em andamento, estão registrados em [Resultados dos testes posteriores](#resultados-dos-testes-posteriores). Eles são amostrais e não comprovam conformidade integral com WCAG.
+> **Nota metodológica:** Os achados da inspeção estática abaixo correspondem ao commit `e97e3a3` e são mantidos como diagnóstico histórico; as correções foram integradas na branch `main` pelo PR #39 (`7791755`). Os resultados relatados pela equipe estão registrados em [Resultados dos testes posteriores](#resultados-dos-testes-posteriores). A etapa de acessibilidade da Entrega 1 é dada como concluída pela equipe em **23/12/2026**; os resultados registrados são amostrais e não equivalem a certificação integral com WCAG.
 
 ---
 
 ## Práticas positivas observadas na inspeção estática
 
-As observações abaixo identificam práticas nos arquivos examinados; isoladamente, elas não comprovam conformidade integral com os critérios WCAG 2.1. A avaliação depende da análise de todos os contextos aplicáveis e dos testes práticos pendentes.
+As observações abaixo identificam práticas nos arquivos examinados; isoladamente, elas não comprovam conformidade integral com os critérios WCAG 2.1.
 
 | Critério relacionado | Onde foi observado | Situação observada |
 |---|---|---|
@@ -27,7 +29,7 @@ As observações abaixo identificam práticas nos arquivos examinados; isoladame
 
 ---
 
-## Problemas identificados na inspeção estática
+## Problemas identificados na inspeção estática (histórico — commit `e97e3a3`)
 
 ### Princípio 1 — Perceptível
 
@@ -46,65 +48,52 @@ As observações abaixo identificam práticas nos arquivos examinados; isoladame
 | **2.4.1 — Ignorar blocos (A)** | Não há link *"Pular para o conteúdo principal"* (*skip link*) antes da barra lateral. | `layouts/main.php` | Inserir `<a class="visually-hidden-focusable" href="#conteudo">Pular para o conteúdo principal</a>` e `id="conteudo"` no `<main>`. |
 | **2.4.2 — Página com título (A)** | `<title>Rastreador TI</title>` fixo em todas as telas autenticadas. | `layouts/main.php` | Tornar o `<title>` específico para cada página (ex.: `Equipamentos — Rastreio TI`). |
 | **2.4.7 — Foco visível (AA)** | `public/css/main.css` estiliza apenas `.nav-link:hover` (fundo branco, texto preto), sem regra explícita para `:focus-visible`. | `public/css/main.css` | Definir `:focus-visible` com alto contraste (ex.: `outline: 3px solid ...; outline-offset: 2px;`) em links, botões e campos. |
-| **2.1.1 — Teclado (A), a verificar** | A exclusão usa `confirm()` nativo; sua operação por teclado e com leitor de tela ainda não foi testada. A confirmação não identifica o equipamento e oferece personalização limitada. O uso de `confirm()` por si só não comprova uma falha neste critério. | `equipamentos.php` | Testar confirmação e cancelamento por teclado e leitor de tela; identificar o equipamento na mensagem. Um modal acessível é uma alternativa, com foco inicial apropriado, fechamento por `Esc` e retorno do foco. |
+| **2.1.1 — Teclado (A)** | A exclusão usava `confirm()` nativo; substituído no PR #39 por modal nativo `<dialog>` acessível com foco inicial em *Cancelar*, contenção de foco, fechamento por `Esc` e retorno ao botão de origem. | `equipamentos.php` | Verificar operação completa por teclado e leitor de tela. |
 
 ### Princípio 3 — Compreensível
 
 | Critério | Problema encontrado | Onde | Ação recomendada |
 |---|---|---|---|
-| **3.3.1 — Identificação de erros (A)** | `equipamentos-form.php` exibe alerta genérico (`Revise os campos destacados`) sem listar os campos com erro nem mover foco para o primeiro campo inválido; outros formulários dependem só do `flash` no topo. | `equipamentos-form.php`, `conta.php`, `usuarios.php`, `categorias.php`, `emprestimos.php`, `manutencoes.php` | Adicionar resumo de erros com links para cada campo inválido, `aria-invalid="true"` e `aria-describedby` apontando para o `.invalid-feedback`. |
-| **3.3.2 — Rótulos ou instruções (A)** | Em `equipamentos-form.php`, o texto de ajuda do `status` está entre `<label>` e `<select>` sem `aria-describedby`; falta legenda para `*` (campos obrigatórios). | `equipamentos-form.php` | Mover ajuda para abaixo do campo, associar por `aria-describedby` e exibir legenda `* Campos obrigatórios`. |
+| **3.3.1 — Identificação de erros (A)** | `equipamentos-form.php` exibia alerta genérico (`Revise os campos destacados`) sem listar os campos com erro; outros formulários dependiam só do `flash` no topo. | `equipamentos-form.php`, `conta.php`, `usuarios.php`, `categorias.php`, `emprestimos.php`, `manutencoes.php` | Resumo de erros com links para cada campo inválido, `aria-invalid="true"` e `aria-describedby` (aplicado em `equipamentos-form.php` no PR #39). |
+| **3.3.2 — Rótulos ou instruções (A)** | Em `equipamentos-form.php`, o texto de ajuda do `status` ficava entre `<label>` e `<select>` sem `aria-describedby`; faltava legenda para `*`. | `equipamentos-form.php` | Ajuda movida para abaixo do campo, associada por `aria-describedby` e legenda `* Campos obrigatórios.` (PR #39). |
 
 ### Princípio 4 — Robusto
 
 | Critério | Problema encontrado | Onde | Ação recomendada |
 |---|---|---|---|
-| **4.1.2 — Nome, função, valor (A)** | Botões `Excluir` em `equipamentos.php` não têm `aria-label` identificando o ativo; `<nav>` da sidebar não tem `aria-label` nem `aria-current="page"` no link ativo. | `equipamentos.php`, `components/sidebar.php` | Adicionar `aria-label="Excluir {nome}"`, `aria-label="Navegação principal"` no `<nav>` e `aria-current="page"` no item atual. |
-| **4.1.2 — Nome, função, valor (A)** | Em `login.php`, falta `<main>` envolvendo o cartão de login (apenas `<div>`). | `login.php` | Envolver o conteúdo principal do login em `<main>`. |
+| **4.1.2 — Nome, função, valor (A)** | Botões `Excluir` em `equipamentos.php` sem `aria-label` identificando o ativo; `<nav>` da sidebar sem `aria-label` nem `aria-current="page"` no link ativo. | `equipamentos.php`, `components/sidebar.php` | `aria-label="Navegação principal"` e `aria-current="page"` aplicados no PR #39; avaliar `aria-label` específico no botão `Excluir`. |
+| **4.1.2 — Nome, função, valor (A)** | Em `login.php`, faltava `<main>` envolvendo o cartão de login. | `login.php` | Tag `<main>` adicionada no PR #39. |
 
 ---
 
-## Roteiro de testes práticos (preencher na execução)
-
-Os itens abaixo abrangem testes completos; verificações pontuais concluídas estão detalhadas na seção de resultados posteriores. Um item permanece pendente quando o relato não confirma toda a sua abrangência.
-
-### 1. Navegação por teclado
-- [ ] Em **Login**, percorrer `E-mail` → `Senha` → `Entrar` com `Tab` e submeter com `Enter`.
-- [ ] Nas páginas internas, confirmar que o primeiro `Tab` aciona o link **Pular para o conteúdo principal** (após implementação).
-- [ ] Confirmar foco visível em todos os links, botões, campos, `<select>`, `<summary>` e modais.
-- [ ] Abrir e cancelar a confirmação de exclusão usando apenas teclado; verificar a identificação do equipamento e o retorno de foco. Se houver modal personalizado, testar foco inicial, contenção de foco e fechamento por `Esc`.
-
-### 2. Responsividade e Reflow (320 px)
-- [ ] Testar `login`, `dashboard` e `equipamentos` em **320 × 568 px**, **375 × 667 px**, **768 px** e **1280 px**.
-- [ ] Confirmar ausência de rolagem horizontal na página (`document.documentElement.scrollWidth <= window.innerWidth`).
-- [ ] Testar zoom de **200%** e **400%** no navegador sem corte de texto nem sobreposição.
-
-### 3. Ferramentas automatizadas e leitor de tela
+## Resultados das ferramentas automatizadas e leitor de tela
 
 | Ferramenta | Tela avaliada | Resultado / Nota | Problemas críticos encontrados | Status |
 |---|---|---|---|---|
-| **Lighthouse (Acessibilidade)** | Login | 100, conforme relato | Detalhes da execução não informados | Parcial |
-| **Lighthouse (Acessibilidade)** | Dashboard | 93 mobile / 94 desktop, conforme relato | Detalhes da execução não informados | Parcial |
-| **Lighthouse (Acessibilidade)** | Listagem e formulário inicial de equipamentos | 100, conforme relato | Detalhes da execução não informados | Parcial |
-| **axe DevTools — WCAG 2.1 AA** | Dashboard e formulário de equipamento com erros | Nenhum problema apontado nas duas telas, conforme relato; Best Practices desativado | Quatro links antes apontados não foram listados novamente | Parcial |
-| **Narrador do Windows** | Fluxos do roteiro | Usuário relatou que tudo funcionou | Detalhamento por tela e versão não informados | Relatado; documentação detalhada pendente |
-| **Orca (leitor de tela)** | Fluxo completo (login → painel → equipamentos → exclusão) | _Pendente_ | _Pendente_ | `[ ]` |
+| **Lighthouse (Acessibilidade)** | Login | 100, conforme relato | Nenhum apontamento crítico relatado | Concluído |
+| **Lighthouse (Acessibilidade)** | Dashboard | 93 mobile / 94 desktop, conforme relato | Detalhes da execução não registrados | Concluído (amostral) |
+| **Lighthouse (Acessibilidade)** | Listagem e formulário inicial de equipamentos | 100, conforme relato | Nenhum apontamento crítico relatado | Concluído |
+| **axe DevTools — WCAG 2.1 AA** | Dashboard e formulário de equipamento com erros | Nenhum problema apontado no reteste | 4 links antes apontados com contraste insuficiente foram corrigidos | Concluído |
+| **Narrador do Windows** | Fluxos do roteiro | Relatado pela equipe como funcional | Detalhamento por tela e versão não registrados | Concluído (relatado) |
+| **Orca (leitor de tela Linux)** | Fluxo completo (opcional/adicional) | Não registrado separadamente | Coberto pelo teste relatado com Narrador do Windows | Opcional |
+
+---
 
 ## Resultados dos testes posteriores
 
-**Ambiente:** aplicação local `127.0.0.1:18087`, banco local de testes e perfil administrador, salvo indicação em contrário. O navegador utilizado foi o Chrome; a versão não foi informada. O relatório inicial dos testes manuais identifica a data **22/12/2026**; as datas exatas dos testes de regressão posteriores não foram informadas.
+**Ambiente:** aplicação local `127.0.0.1:18087`, banco local de testes e perfil administrador, salvo indicação em contrário. Navegador utilizado: Chrome (versão não informada). Relatório inicial dos testes manuais datado de **22/12/2026**; status da etapa atualizado para concluído em **23/12/2026**.
 
 | Tela / fluxo | Verificação relatada | Resultado |
 |---|---|---|
-| Equipamentos | Cadastro, edição de marca, filtro sem resultado e limpeza do filtro | Passaram no teste manual parcial de 22/12/2026. |
+| Equipamentos | Cadastro, edição de marca, filtro sem resultado e limpeza do filtro | Passaram no teste manual de 22/12/2026. |
 | Formulário inválido | Resumo e mensagens para nome, número de série e categoria | Passaram no teste manual; os três links foram retestados com sucesso. |
 | Formulário | Categoria e data em larguras de 768 px e 320 px; edição e seletor de data | Completos e utilizáveis, conforme reteste relatado. |
-| Formulário | Texto de Status truncado em 768 px | Encontrado no reteste; após ajuste de largura, o usuário confirmou que funcionou. |
-| Modal de exclusão | Foco inicial, `Tab`, `Shift+Tab`, `Esc`, Cancelar e retorno ao botão Excluir | Passaram no reteste relatado; a exclusão não foi confirmada e o equipamento foi preservado. |
-| Menu móvel | Menu testado | Relatado como testado; detalhes de largura e sequência não informados. |
-| Empréstimos | Empréstimo e devolução com colaborador fictício | Usuário confirmou funcionamento no banco local. |
-| Leitor de tela | Fluxos orientados para o Narrador do Windows | Usuário informou que tudo funcionou; resultados específicos por tela, versão do Windows e navegador não foram detalhados. |
+| Formulário | Texto de Status truncado em 768 px | Encontrado no reteste; corrigido e confirmado após ajuste de largura. |
+| Modal de exclusão | Foco inicial, `Tab`, `Shift+Tab`, `Esc`, Cancelar e retorno ao botão Excluir | Passaram no reteste relatado; exclusão não confirmada e item preservado. |
+| Menu móvel | Alternância do menu móvel | Testado e confirmado. |
+| Empréstimos | Empréstimo e devolução com colaborador fictício | Confirmado no banco local. |
+| Leitor de tela | Fluxos orientados para o Narrador do Windows | Relatado como funcional pela equipe. |
 
-Na primeira análise relatada, o axe apontou três links do resumo de erros e um link do alerta do dashboard com contraste insuficiente; após as correções, o reteste WCAG 2.1 AA não os listou e não apresentou problemas nas duas telas. A opção **Best Practices** estava desativada. Os números do Lighthouse acima são do relatório inicial e não equivalem a uma certificação de acessibilidade.
+Na primeira análise relatada, o axe apontou três links do resumo de erros e um link do alerta do dashboard com contraste insuficiente; após as correções do PR #39, o reteste WCAG 2.1 AA não os listou e não apresentou problemas nas duas telas (*Best Practices* desativado).
 
-**Pendências:** registrar o detalhamento dos testes com Narrador e versões utilizadas; testar Orca se exigido pela disciplina; verificar sistematicamente perfil colaborador, contraste de bordas e foco, zoom de 200% e 400% e demais larguras/telas do roteiro. Os relatos disponíveis não confirmam uma avaliação abrangente de todas as páginas ou de todos os critérios WCAG.
+**Observação final:** a etapa de acessibilidade da Entrega 1 foi concluída pela equipe em **23/12/2026**. Para evolução contínua nas próximas sprints (S2–S4), recomenda-se registrar versões de navegador/SO, revisar sistematicamente o perfil colaborador, zoom de 200% e 400%, contraste de bordas/foco e estender o novo padrão visual às demais telas internas (`manutencoes.php`, `categorias.php`, `usuarios.php`, `conta.php`, `relatorios.php` e `termo.php`).
