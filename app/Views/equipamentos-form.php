@@ -15,11 +15,13 @@ $csrfToken = Csrf::token();
 <div class="mb-4">
     <h1 class="mb-1"><?= $equipmentId === null ? 'Novo equipamento' : 'Editar equipamento' ?></h1>
     <p class="text-muted mb-0">Preencha os dados do ativo no inventário.</p>
+    <p class="small text-muted mt-2 mb-0">* Campos obrigatórios.</p>
 </div>
 
 <?php if ($errors !== []): ?>
-    <div class="alert alert-danger" role="alert">
-        Revise os campos destacados antes de salvar.
+    <div class="alert alert-danger error-summary" role="alert">
+        <p class="mb-1">Revise os campos destacados antes de salvar:</p>
+        <ul class="mb-0"><?php foreach ($errors as $field => $message): ?><li><a href="#<?= htmlspecialchars((string) $field, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($message) ?></a></li><?php endforeach; ?></ul>
     </div>
 <?php endif; ?>
 
@@ -37,13 +39,14 @@ $csrfToken = Csrf::token();
                         type="text"
                         class="form-control<?= $invalidClass('nome') ?>"
                         id="nome"
+                        <?= isset($errors['nome']) ? 'aria-invalid="true" aria-describedby="erro-nome"' : '' ?>
                         name="nome"
                         maxlength="150"
                         value="<?= $value('nome') ?>"
                         required
                     >
                     <?php if (isset($errors['nome'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['nome']) ?></div>
+                        <div id="erro-nome" class="invalid-feedback"><?= htmlspecialchars($errors['nome']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -53,12 +56,13 @@ $csrfToken = Csrf::token();
                         type="text"
                         class="form-control<?= $invalidClass('marca') ?>"
                         id="marca"
+                        <?= isset($errors['marca']) ? 'aria-invalid="true" aria-describedby="erro-marca"' : '' ?>
                         name="marca"
                         maxlength="100"
                         value="<?= $value('marca') ?>"
                     >
                     <?php if (isset($errors['marca'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['marca']) ?></div>
+                        <div id="erro-marca" class="invalid-feedback"><?= htmlspecialchars($errors['marca']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -68,12 +72,13 @@ $csrfToken = Csrf::token();
                         type="text"
                         class="form-control<?= $invalidClass('modelo') ?>"
                         id="modelo"
+                        <?= isset($errors['modelo']) ? 'aria-invalid="true" aria-describedby="erro-modelo"' : '' ?>
                         name="modelo"
                         maxlength="100"
                         value="<?= $value('modelo') ?>"
                     >
                     <?php if (isset($errors['modelo'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['modelo']) ?></div>
+                        <div id="erro-modelo" class="invalid-feedback"><?= htmlspecialchars($errors['modelo']) ?></div>
                     <?php endif; ?>
                 </div>
 
@@ -83,21 +88,23 @@ $csrfToken = Csrf::token();
                         type="text"
                         class="form-control<?= $invalidClass('numero_serie') ?>"
                         id="numero_serie"
+                        <?= isset($errors['numero_serie']) ? 'aria-invalid="true" aria-describedby="erro-numero-serie"' : '' ?>
                         name="numero_serie"
                         maxlength="100"
                         value="<?= $value('numero_serie') ?>"
                         required
                     >
                     <?php if (isset($errors['numero_serie'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['numero_serie']) ?></div>
+                        <div id="erro-numero-serie" class="invalid-feedback"><?= htmlspecialchars($errors['numero_serie']) ?></div>
                     <?php endif; ?>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <label for="categoria_id" class="form-label">Categoria *</label>
                     <select
                         class="form-select<?= $invalidClass('categoria_id') ?>"
                         id="categoria_id"
+                        <?= isset($errors['categoria_id']) ? 'aria-invalid="true" aria-describedby="erro-categoria"' : '' ?>
                         name="categoria_id"
                         required
                     >
@@ -112,33 +119,34 @@ $csrfToken = Csrf::token();
                         <?php endforeach; ?>
                     </select>
                     <?php if (isset($errors['categoria_id'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['categoria_id']) ?></div>
+                        <div id="erro-categoria" class="invalid-feedback"><?= htmlspecialchars($errors['categoria_id']) ?></div>
                     <?php endif; ?>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <label for="data_aquisicao" class="form-label">Data de aquisição</label>
                     <input
                         type="date"
                         class="form-control<?= $invalidClass('data_aquisicao') ?>"
                         id="data_aquisicao"
+                        <?= isset($errors['data_aquisicao']) ? 'aria-invalid="true" aria-describedby="erro-data-aquisicao"' : '' ?>
                         name="data_aquisicao"
                         value="<?= $value('data_aquisicao') ?>"
                     >
                     <?php if (isset($errors['data_aquisicao'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($errors['data_aquisicao']) ?></div>
+                        <div id="erro-data-aquisicao" class="invalid-feedback"><?= htmlspecialchars($errors['data_aquisicao']) ?></div>
                     <?php endif; ?>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-sm-6 col-lg-3">
                     <label for="status" class="form-label">Status *</label>
-                    <p class="small text-muted">Em uso é controlado por Empréstimos. Marcar Manutenção abre uma ficha; conclua-a na aba Manutenções.</p>
-                    <select class="form-select<?= $invalidClass('status') ?>" id="status" name="status" required>
+                    <select class="form-select<?= $invalidClass('status') ?>" id="status" name="status" aria-describedby="status-ajuda<?= isset($errors['status']) ? ' erro-status' : '' ?>" <?= isset($errors['status']) ? 'aria-invalid="true"' : '' ?> required>
                         <?php foreach (['disponivel' => 'Disponível', 'em_uso' => 'Em uso', 'manutencao' => 'Manutenção', 'baixado' => 'Baixado'] as $statusValue => $statusLabel): ?>
                             <option value="<?= $statusValue ?>" <?= ($old['status'] ?? 'disponivel') === $statusValue ? 'selected' : '' ?> <?= $statusValue === 'em_uso' && ($old['status'] ?? '') !== 'em_uso' ? 'disabled' : '' ?>><?= $statusLabel ?></option>
                         <?php endforeach; ?>
                     </select>
-                    <?php if (isset($errors['status'])): ?><div class="invalid-feedback"><?= htmlspecialchars($errors['status']) ?></div><?php endif; ?>
+                    <p id="status-ajuda" class="form-text">Em uso é controlado por Empréstimos. Marcar Manutenção abre uma ficha; conclua-a na aba Manutenções.</p>
+                    <?php if (isset($errors['status'])): ?><div id="erro-status" class="invalid-feedback"><?= htmlspecialchars($errors['status']) ?></div><?php endif; ?>
                 </div>
 
                 <div class="col-12">
@@ -146,10 +154,11 @@ $csrfToken = Csrf::token();
                     <textarea
                         class="form-control<?= $invalidClass('observacoes') ?>"
                         id="observacoes"
+                        <?= isset($errors['observacoes']) ? 'aria-invalid="true" aria-describedby="erro-observacoes"' : '' ?>
                         name="observacoes"
                         rows="3" maxlength="5000"
                     ><?= $value('observacoes') ?></textarea>
-                    <?php if (isset($errors['observacoes'])): ?><div class="invalid-feedback"><?= htmlspecialchars($errors['observacoes']) ?></div><?php endif; ?>
+                    <?php if (isset($errors['observacoes'])): ?><div id="erro-observacoes" class="invalid-feedback"><?= htmlspecialchars($errors['observacoes']) ?></div><?php endif; ?>
                 </div>
             </div>
 
