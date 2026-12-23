@@ -7,7 +7,7 @@ Diagnóstico inicial de acessibilidade da versão atual do **Rastreio TI** frent
 - **Relatório complementar:** [`avaliacao-heuristica.md`](./avaliacao-heuristica.md)
 - **Base inspecionada:** [`CaioNatividade/rastreador-ti`](https://github.com/CaioNatividade/rastreador-ti/tree/e97e3a3e61b6b4e2ce496f4741cfd01d901eb052) (commit `e97e3a3`)
 
-> **Nota metodológica:** A tabela de achados abaixo foi obtida por inspeção estática do código-fonte (views HTML/PHP e `public/css/main.css`). Os resultados dinâmicos de **Lighthouse**, **axe DevTools**, navegação por **teclado** e leitor de tela **Orca** ainda não foram executados nesta etapa e devem ser preenchidos na seção [Roteiro de testes práticos](#roteiro-de-testes-práticos-preencher-na-execução).
+> **Nota metodológica:** Os achados da inspeção estática abaixo correspondem ao commit `e97e3a3` e são mantidos como diagnóstico histórico; não representam necessariamente o estado atual da interface. Resultados posteriores, relatados pela equipe na implementação em andamento, estão registrados em [Resultados dos testes posteriores](#resultados-dos-testes-posteriores). Eles são amostrais e não comprovam conformidade integral com WCAG.
 
 ---
 
@@ -66,6 +66,8 @@ As observações abaixo identificam práticas nos arquivos examinados; isoladame
 
 ## Roteiro de testes práticos (preencher na execução)
 
+Os itens abaixo abrangem testes completos; verificações pontuais concluídas estão detalhadas na seção de resultados posteriores. Um item permanece pendente quando o relato não confirma toda a sua abrangência.
+
 ### 1. Navegação por teclado
 - [ ] Em **Login**, percorrer `E-mail` → `Senha` → `Entrar` com `Tab` e submeter com `Enter`.
 - [ ] Nas páginas internas, confirmar que o primeiro `Tab` aciona o link **Pular para o conteúdo principal** (após implementação).
@@ -81,10 +83,28 @@ As observações abaixo identificam práticas nos arquivos examinados; isoladame
 
 | Ferramenta | Tela avaliada | Resultado / Nota | Problemas críticos encontrados | Status |
 |---|---|---|---|---|
-| **Lighthouse (Acessibilidade)** | Login | _Pendente_ | _Pendente_ | `[ ]` |
-| **Lighthouse (Acessibilidade)** | Dashboard | _Pendente_ | _Pendente_ | `[ ]` |
-| **Lighthouse (Acessibilidade)** | Equipamentos | _Pendente_ | _Pendente_ | `[ ]` |
-| **axe DevTools** | Login | _Pendente_ | _Pendente_ | `[ ]` |
-| **axe DevTools** | Dashboard | _Pendente_ | _Pendente_ | `[ ]` |
-| **axe DevTools** | Equipamentos | _Pendente_ | _Pendente_ | `[ ]` |
+| **Lighthouse (Acessibilidade)** | Login | 100, conforme relato | Detalhes da execução não informados | Parcial |
+| **Lighthouse (Acessibilidade)** | Dashboard | 93 mobile / 94 desktop, conforme relato | Detalhes da execução não informados | Parcial |
+| **Lighthouse (Acessibilidade)** | Listagem e formulário inicial de equipamentos | 100, conforme relato | Detalhes da execução não informados | Parcial |
+| **axe DevTools — WCAG 2.1 AA** | Dashboard e formulário de equipamento com erros | Nenhum problema apontado nas duas telas, conforme relato; Best Practices desativado | Quatro links antes apontados não foram listados novamente | Parcial |
+| **Narrador do Windows** | Fluxos do roteiro | Usuário relatou que tudo funcionou | Detalhamento por tela e versão não informados | Relatado; documentação detalhada pendente |
 | **Orca (leitor de tela)** | Fluxo completo (login → painel → equipamentos → exclusão) | _Pendente_ | _Pendente_ | `[ ]` |
+
+## Resultados dos testes posteriores
+
+**Ambiente:** aplicação local `127.0.0.1:18087`, banco local de testes e perfil administrador, salvo indicação em contrário. O navegador utilizado foi o Chrome; a versão não foi informada. O relatório inicial dos testes manuais identifica a data **22/12/2026**; as datas exatas dos testes de regressão posteriores não foram informadas.
+
+| Tela / fluxo | Verificação relatada | Resultado |
+|---|---|---|
+| Equipamentos | Cadastro, edição de marca, filtro sem resultado e limpeza do filtro | Passaram no teste manual parcial de 22/12/2026. |
+| Formulário inválido | Resumo e mensagens para nome, número de série e categoria | Passaram no teste manual; os três links foram retestados com sucesso. |
+| Formulário | Categoria e data em larguras de 768 px e 320 px; edição e seletor de data | Completos e utilizáveis, conforme reteste relatado. |
+| Formulário | Texto de Status truncado em 768 px | Encontrado no reteste; após ajuste de largura, o usuário confirmou que funcionou. |
+| Modal de exclusão | Foco inicial, `Tab`, `Shift+Tab`, `Esc`, Cancelar e retorno ao botão Excluir | Passaram no reteste relatado; a exclusão não foi confirmada e o equipamento foi preservado. |
+| Menu móvel | Menu testado | Relatado como testado; detalhes de largura e sequência não informados. |
+| Empréstimos | Empréstimo e devolução com colaborador fictício | Usuário confirmou funcionamento no banco local. |
+| Leitor de tela | Fluxos orientados para o Narrador do Windows | Usuário informou que tudo funcionou; resultados específicos por tela, versão do Windows e navegador não foram detalhados. |
+
+Na primeira análise relatada, o axe apontou três links do resumo de erros e um link do alerta do dashboard com contraste insuficiente; após as correções, o reteste WCAG 2.1 AA não os listou e não apresentou problemas nas duas telas. A opção **Best Practices** estava desativada. Os números do Lighthouse acima são do relatório inicial e não equivalem a uma certificação de acessibilidade.
+
+**Pendências:** registrar o detalhamento dos testes com Narrador e versões utilizadas; testar Orca se exigido pela disciplina; verificar sistematicamente perfil colaborador, contraste de bordas e foco, zoom de 200% e 400% e demais larguras/telas do roteiro. Os relatos disponíveis não confirmam uma avaliação abrangente de todas as páginas ou de todos os critérios WCAG.
