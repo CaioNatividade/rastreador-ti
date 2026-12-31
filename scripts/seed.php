@@ -40,7 +40,7 @@ function runSqlFile(PDO $pdo, string $path): void
  *
  * @return array{id: int, generated_password: ?string}
  */
-function ensureUser(PDO $pdo, string $nome, string $email, string $perfil, ?string $envPassword): array
+function ensureUser(PDO $pdo, string $nome, string $email, string $perfil, ?string $envPassword, string $envVarName): array
 {
     $stmt = $pdo->prepare('SELECT id FROM usuarios WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
@@ -51,7 +51,12 @@ function ensureUser(PDO $pdo, string $nome, string $email, string $perfil, ?stri
     }
 
     $generated = null;
-    if ($envPassword !== null && strlen($envPassword) >= 10) {
+    if ($envPassword !== null) {
+        if (mb_strlen($envPassword) < 10 || strlen($envPassword) > 72) {
+            throw new RuntimeException(
+                "A variável {$envVarName} deve ter pelo menos 10 caracteres e no máximo 72 bytes."
+            );
+        }
         $plain = $envPassword;
     } else {
         $plain = bin2hex(random_bytes(8));
@@ -82,30 +87,48 @@ try {
     runSqlFile($pdo, $seedsDir . '/002_equipamentos.sql');
 
     // 2. Usuários fictícios (sem senhas fracas fixas no código)
-    $adminEmail = getenv('SEED_ADMIN_EMAIL') ?: 'admin@rastreio-ti.local';
+    $envAdminEmail = getenv('SEED_ADMIN_EMAIL');
+    $adminEmail = ($envAdminEmail !== false && trim($envAdminEmail) !== '')
+        ? trim($envAdminEmail)
+        : 'admin@rastreio-ti.local';
     $adminPass = getenv('SEED_ADMIN_PASSWORD');
     $demoPass = getenv('SEED_DEMO_PASSWORD');
+
+    if ($adminEmail !== 'admin@rastreadorti.local') {
+        $legacyCheck = $pdo->prepare("SELECT id FROM usuarios WHERE email = 'admin@rastreadorti.local' AND ativo = 1 LIMIT 1");
+        $legacyCheck->execute();
+        if ($legacyCheck->fetchColumn() !== false) {
+            fwrite(
+                STDERR,
+                "Aviso: o usuário legado 'admin@rastreadorti.local' ainda está ativo. "
+                . "Use SEED_ADMIN_EMAIL=admin@rastreadorti.local ou desative-o e troque a senha padrão.\n"
+            );
+        }
+    }
 
     $admin = ensureUser(
         $pdo,
         'Administrador Demo',
         $adminEmail,
         'admin',
-        $adminPass !== false && $adminPass !== '' ? $adminPass : null
+        $adminPass !== false && $adminPass !== '' ? $adminPass : null,
+        'SEED_ADMIN_PASSWORD'
     );
     $colab1 = ensureUser(
         $pdo,
         'Ana Souza (Fictícia)',
         'ana.souza@exemplo.local',
         'colaborador',
-        $demoPass !== false && $demoPass !== '' ? $demoPass : null
+        $demoPass !== false && $demoPass !== '' ? $demoPass : null,
+        'SEED_DEMO_PASSWORD'
     );
     $colab2 = ensureUser(
         $pdo,
         'Lucas Ferreira (Fictício)',
         'lucas.ferreira@exemplo.local',
         'colaborador',
-        $demoPass !== false && $demoPass !== '' ? $demoPass : null
+        $demoPass !== false && $demoPass !== '' ? $demoPass : null,
+        'SEED_DEMO_PASSWORD'
     );
 
     if ($admin['generated_password'] !== null) {
@@ -121,11 +144,12 @@ try {
     }
 
     // 3. Empréstimos fictícios consistentes com os status de 002_equipamentos.sql
+    // Datas relativas mantêm coerência temporal independentemente do dia de execução.
     $loans = [
         [
             'serial' => 'RTI-NB-002',
             'colaborador_id' => $colab1['id'],
-            'data_entrega' => '2026-12-20 09:30:00',
+            'data_entrega' => date('Y-m-d', strtotime('-10 days')) . ' 09:30:00',
             'previsao' => date('Y-m-d', strtotime('+14 days')),
             'data_devolucao' => null,
             'obs_entrega' => 'Notebook e fonte conferidos na retirada (dados fictícios).',
@@ -135,7 +159,7 @@ try {
         [
             'serial' => 'RTI-NB-003',
             'colaborador_id' => $colab2['id'],
-            'data_entrega' => '2026-11-10 14:00:00',
+            'data_entrega' => date('Y-m-d', strtotime('-30 days')) . ' 14:00:00',
             'previsao' => date('Y-m-d', strtotime('-10 days')),
             'data_devolucao' => null,
             'obs_entrega' => 'Entrega para atividade externa com devolução atrasada (dados fictícios).',
@@ -145,16 +169,16 @@ try {
         [
             'serial' => 'RTI-PR-002',
             'colaborador_id' => $colab1['id'],
-            'data_entrega' => '2026-10-05 10:00:00',
-            'previsao' => '2026-10-20',
-            'data_devolucao' => '2026-10-19 16:45:00',
+            'data_entrega' => date('Y-m-d', strtotime('-60 days')) . ' 10:00:00',
+            'previsao' => date('Y-m-d', strtotime('-45 days')),
+            'data_devolucao' => date('Y-m-d', strtotime('-46 days')) . ' 16:45:00',
             'obs_entrega' => 'Headset entregue na caixa original.',
             'obs_devolucao' => 'Devolvido sem avarias.',
             'status' => 'devolvido',
         ],
     ];
 
-    $checkLoan = $pdo->prepare('SELECT id FROM emprestimos WHERE equipamento_id = ? AND data_entrega = ? LIMIT 1');
+    $checkLoan = $pdo->prepare('SELECT id FROM emprestimos WHERE equipamento_id = ? AND status = ? LIMIT 1');
     $insertLoan = $pdo->prepare(
         'INSERT INTO emprestimos (
             equipamento_id, colaborador_id, responsavel_entrega_id,
@@ -168,7 +192,7 @@ try {
         if ($eqId === null) {
             continue;
         }
-        $checkLoan->execute([$eqId, $loan['data_entrega']]);
+        $checkLoan->execute([$eqId, $loan['status']]);
         if ($checkLoan->fetchColumn() !== false) {
             continue;
         }
@@ -191,7 +215,7 @@ try {
         [
             'serial' => 'RTI-RD-001',
             'descricao' => 'Falha intermitente na fonte interna; encaminhado para substituição (dados fictícios).',
-            'data_inicio' => '2026-12-18',
+            'data_inicio' => date('Y-m-d', strtotime('-12 days')),
             'data_fim' => null,
             'custo' => null,
             'status' => 'em_andamento',
@@ -199,14 +223,14 @@ try {
         [
             'serial' => 'RTI-SV-001',
             'descricao' => 'Limpeza preventiva e atualização de firmware (dados fictícios).',
-            'data_inicio' => '2026-09-02',
-            'data_fim' => '2026-09-04',
+            'data_inicio' => date('Y-m-d', strtotime('-90 days')),
+            'data_fim' => date('Y-m-d', strtotime('-88 days')),
             'custo' => 180.00,
             'status' => 'concluida',
         ],
     ];
 
-    $checkMaint = $pdo->prepare('SELECT id FROM manutencoes WHERE equipamento_id = ? AND data_inicio = ? LIMIT 1');
+    $checkMaint = $pdo->prepare('SELECT id FROM manutencoes WHERE equipamento_id = ? AND status = ? LIMIT 1');
     $insertMaint = $pdo->prepare(
         'INSERT INTO manutencoes (equipamento_id, descricao, data_inicio, data_fim, custo, status)
          VALUES (?, ?, ?, ?, ?, ?)'
@@ -217,7 +241,7 @@ try {
         if ($eqId === null) {
             continue;
         }
-        $checkMaint->execute([$eqId, $m['data_inicio']]);
+        $checkMaint->execute([$eqId, $m['status']]);
         if ($checkMaint->fetchColumn() !== false) {
             continue;
         }

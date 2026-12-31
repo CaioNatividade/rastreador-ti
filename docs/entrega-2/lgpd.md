@@ -25,11 +25,11 @@ O Rastreio TI tem como objetivo o controle patrimonial de ativos de tecnologia. 
   - Consultas parametrizadas via PDO (`ATTR_EMULATE_PREPARES => false`);
   - Hashing de senha com `password_hash()` (mínimo 10 caracteres);
   - Revogação de sessões anteriores ao trocar a senha (`senha_versao`) e ao desativar usuário;
-  - Proteção CSRF (`Core\Csrf`) em formulários e via header `X-CSRF-Token` na API REST;
-  - Escape de saída (`htmlspecialchars` no servidor; `textContent` no cliente JS) e neutralização de fórmulas no CSV;
+  - Proteção CSRF (`Core\Csrf`) em formulários (e prevista via header `X-CSRF-Token` nos endpoints REST da Entrega 2);
+  - Escape de saída (`htmlspecialchars` no servidor; `textContent` no cliente JS, previsto no módulo Fetch) e neutralização de fórmulas no CSV;
   - Remoção de senha fraca fixa em `scripts/seed.php` (senhas via variáveis de ambiente ou geradas aleatoriamente);
   - Credenciais de banco fora do controle de versão (`config/database.local.php` ignorado no `.gitignore` / variáveis de ambiente).
-- **Dados de teste:** seeds (`database/seeds/` e `scripts/seed.php`) e coleções do Postman utilizam **exclusivamente dados fictícios** com domínio `.local`.
+- **Dados de teste:** seeds (`database/seeds/` e `scripts/seed.php`) e a futura coleção do Postman utilizam **exclusivamente dados fictícios** com domínio `.local`.
 - **Logs seguros:** a tabela `logs_auditoria` registra apenas `usuario_id`, `acao`, `entidade`, `registro_id`, resumo curto e `criado_em`, **nunca** gravando senha, hash, token CSRF ou e-mail completo desnecessário.
 
 ---
@@ -46,19 +46,21 @@ O Rastreio TI tem como objetivo o controle patrimonial de ativos de tecnologia. 
 ### Procedimento SQL de anonimização (após devolver todos os empréstimos ativos)
 
 ```sql
--- Substituir <ID> pelo identificador do colaborador desligado
+-- Substituir <ID> pelo identificador do colaborador desligado.
+-- A trava `perfil <> 'admin'` evita anonimizar o último administrador ativo.
 UPDATE usuarios
 SET nome = CONCAT('Usuário Anonimizado #', id),
     email = CONCAT('anonimizado+', id, '@inativo.local'),
     senha_hash = '$2y$10$anonimizadoSemLoginValido000000000000000000000000000',
     ativo = 0
 WHERE id = <ID>
+  AND perfil <> 'admin'
   AND NOT EXISTS (
       SELECT 1 FROM emprestimos e WHERE e.colaborador_id = usuarios.id AND e.status = 'ativo'
   );
 ```
 
-> **Atenção:** o registro de auditoria (`logs_auditoria`) deve registrar apenas `acao = 'usuario_anonimizado'` e `registro_id = <ID>`, sem copiar o nome/e-mail antigo para `detalhes`.
+> **Atenção:** o registro de auditoria (`logs_auditoria`) deve registrar apenas `acao = 'usuario_anonimizado'` e `registro_id = <ID>`, sem copiar o nome/e-mail antigo para `detalhes`. Caso seja necessário anonimizar um ex-administrador, primeiro confirme outro administrador ativo e altere o perfil dele para `colaborador` pela aplicação (regra alinhada a `CadastrosService::saveUser()`).
 
 ---
 

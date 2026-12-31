@@ -19,10 +19,15 @@ Documentação técnica das tabelas definidas em `database/migrations/` (compat�
    ```
 4. Popule dados fictícios de demonstração/desenvolvimento (opcional; bloqueado se `APP_ENV=production` sem `--force`):
    ```bash
-   # Opcional: defina senhas próprias (>= 10 caracteres) via ambiente
-   SEED_ADMIN_PASSWORD="sua-senha-forte-aqui" SEED_DEMO_PASSWORD="outra-senha-forte" php scripts/seed.php
+   # Opcional: defina e-mail e senhas próprias (10 caracteres a 72 bytes) via ambiente
+   SEED_ADMIN_EMAIL="admin@rastreio-ti.local" \
+   SEED_ADMIN_PASSWORD="sua-senha-forte-aqui" \
+   SEED_DEMO_PASSWORD="outra-senha-forte" \
+   php scripts/seed.php
    ```
-   Se `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD` não forem informadas, o script gera senhas aleatórias seguras e as exibe **uma única vez** no terminal (nenhuma senha fixa fraca é versionada).
+   - Se `SEED_ADMIN_PASSWORD` / `SEED_DEMO_PASSWORD` não forem informadas, o script gera senhas aleatórias seguras e as exibe **uma única vez** no terminal (nenhuma senha fixa fraca é versionada). Se forem informadas com menos de 10 caracteres ou mais de 72 bytes, o script falha explicitamente.
+   - Por padrão, `SEED_ADMIN_EMAIL` usa `admin@rastreio-ti.local`. Ao executar sobre um banco criado pelo script legado `database/rastreio_ti.sql` (que cria `admin@rastreadorti.local`), o seed exibe um aviso para evitar manter dois administradores ativos com a senha padrão antiga.
+   - Para forçar execução em produção (não recomendado), acrescente `--force` (`php scripts/seed.php --force`).
 
 ---
 
